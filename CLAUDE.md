@@ -24,6 +24,17 @@ running system looks like and the mistakes that cost us time.
   Tests and evals use `data/reps.demo.json`. Don't mix them.
 - **Customer**: the deployed brief is the fictional demo customer Kvitto (`data/customer_brief.demo.json`).
 
+## Access to the tool server (read this first)
+
+- **The server is closed right now** (since 3 Dec 2026): Cloud Run ingress is `internal`, so every request from the
+  internet, Fleet included, gets a 404 and the agent can't reach its tools. Nothing is deleted. Reopen it with
+  `gcloud run services update sales-tools --region europe-north1 --ingress all`, and close it again with
+  `--ingress internal`.
+- **Without `SALES_MCP_TOKEN` the server has no password**, and its URL is in this public repo. Anyone could change
+  the record or run tools that spend the Anthropic key. To lock it properly: put `SALES_MCP_TOKEN=<token>` in `.env`,
+  add the static header `Authorization: Bearer <token>` to the `sales_tools` connection in Fleet (edit it; deleting
+  the connection may strip the tools from the agent), then redeploy. Header first, token second, or Fleet is locked out.
+
 ## Rules that cost us time to learn
 
 - **Never point `fleet/` at a temporary tunnel.** Fleet ties every tool and approval key to the server URL; a new
