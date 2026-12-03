@@ -437,6 +437,6 @@ def get_setup_status() -> dict:
     ]
     ready = all(i["done"] for i in items)
     return {"ok": True, "ready": ready, "items": items, "warnings": brief["warnings"],
-            "in_fleet": ["the #sales-desk Slack channel ID in the handoff prompt", "the schedules (python3 scripts/package_fleet.py prints them)"],
+            "in_fleet": ["the #all-salesteam Slack channel ID in the handoff prompt", "the schedules (python3 scripts/package_fleet.py prints them)"],
             "next": "everything is set: the lead search and the first outreach batch can start" if ready else
                     "work through the items that aren't done, one at a time"}

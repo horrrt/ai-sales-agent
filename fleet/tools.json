@@ -2,67 +2,67 @@
   "tools": [
     {
       "name": "get_person",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get person"
     },
     {
       "name": "get_customer_brief",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get customer brief"
     },
     {
       "name": "find_lead",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Find lead"
     },
     {
       "name": "get_lead",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get lead"
     },
     {
       "name": "log_interaction",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Log interaction"
     },
     {
       "name": "get_funnel_metrics",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get funnel metrics"
     },
     {
       "name": "get_rep_capacity",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get rep capacity"
     },
     {
       "name": "decide_proposal",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Decide proposal"
     },
     {
       "name": "due_follow_ups",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Due follow ups"
     },
     {
       "name": "get_wait_queue",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get wait queue"
     },
     {
       "name": "get_pipeline",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get pipeline"
     },
@@ -86,54 +86,54 @@
     },
     {
       "name": "get_rep_calendar",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get rep calendar"
     },
     {
       "name": "check_brief",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Check brief"
     },
     {
       "name": "update_brief",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Update brief"
     },
     {
       "name": "update_team_member",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Update team member"
     },
     {
       "name": "get_setup_status",
-      "mcp_server_url": "https://sales-tools.invalid/mcp",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Get setup status"
     }
   ],
   "interrupt_config": {
-    "https://sales-tools.invalid/mcp::get_customer_brief::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_lead::sales_tools": false,
-    "https://sales-tools.invalid/mcp::log_interaction::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_funnel_metrics::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_rep_capacity::sales_tools": false,
-    "https://sales-tools.invalid/mcp::decide_proposal::sales_tools": true,
-    "https://sales-tools.invalid/mcp::due_follow_ups::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_wait_queue::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_customer_brief::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_lead::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::log_interaction::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_funnel_metrics::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_rep_capacity::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::decide_proposal::sales_tools": true,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::due_follow_ups::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_wait_queue::sales_tools": false,
     "https://tools.langchain.com::slack_send_channel_message::Fleet": false,
     "https://tools.langchain.com::slack_reply_to_message::Fleet": false,
     "https://tools.langchain.com::slack_read_thread_messages::Fleet": false,
-    "https://sales-tools.invalid/mcp::get_pipeline::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_rep_calendar::sales_tools": false,
-    "https://sales-tools.invalid/mcp::check_brief::sales_tools": false,
-    "https://sales-tools.invalid/mcp::update_brief::sales_tools": true,
-    "https://sales-tools.invalid/mcp::update_team_member::sales_tools": true,
-    "https://sales-tools.invalid/mcp::get_setup_status::sales_tools": false,
-    "https://sales-tools.invalid/mcp::find_lead::sales_tools": false,
-    "https://sales-tools.invalid/mcp::get_person::sales_tools": false
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_pipeline::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_rep_calendar::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::check_brief::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::update_brief::sales_tools": true,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::update_team_member::sales_tools": true,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_setup_status::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::find_lead::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_person::sales_tools": false
   }
 }

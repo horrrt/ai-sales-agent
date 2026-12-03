@@ -89,7 +89,7 @@ def assign_rep(lead_id: str) -> dict:
         lead["status"] = "queued"
         log_event(lead_id, "handoff", "skipped", "every rep is red: waiting in the queue")
         return {"ok": True, "rep_id": None, "status": "queued", "position": len(QUEUE),
-                "next": "post in #sales-desk that the lead is waiting; release_queue hands it out when a rep has room"}
+                "next": "post in #all-salesteam that the lead is waiting; release_queue hands it out when a rep has room"}
     rep = REPS[rep_id]
     rep["active_leads"] = rep.get("active_leads", 0) + 1
     rep["status"] = _traffic_light(rep)
@@ -492,7 +492,7 @@ def handoff_follow_ups() -> list[dict]:
                 and _add_working_days(_parse(h["meeting_end"]), 1, _lead_tz(lead), _lead_country(lead)) <= t):
             due.append({"lead_id": lead["lead_id"], "kind": "meeting_outcome", "rep_id": h.get("rep_id"),
                         "meeting_start": h["meeting_start"],
-                        "next": "@handoff: ask the rep in #sales-desk how the meeting went; once they answer, "
+                        "next": "@handoff: ask the rep in #all-salesteam how the meeting went; once they answer, "
                                 "record it with record_meeting_outcome. Never guess the outcome"})
         assigned_at = h.get("assigned_at")
         if (h.get("rep_id") and not h.get("meeting_status") and assigned_at
@@ -502,7 +502,7 @@ def handoff_follow_ups() -> list[dict]:
                                 "lead_id, then book_meeting), as for any positive reply. The invite lets them accept or ask for another time"})
         if lead.get("needs_person"):
             due.append({"lead_id": lead["lead_id"], "kind": "needs_person", **lead["needs_person"],
-                        "next": "ask a person in #sales-desk; clear it with update_lead(needs_person=null) once decided"})
+                        "next": "ask a person in #all-salesteam; clear it with update_lead(needs_person=null) once decided"})
         deal = lead.get("deal") or {}
         if deal.get("auto_close") and deal.get("stage") == "negotiation" and deal.get("offer_sent_at") and not deal.get("paid") \
                 and deal.get("payment_status") != "partial":
@@ -528,7 +528,7 @@ def handoff_follow_ups() -> list[dict]:
         if _add_working_days(_parse(q["since"]), QUEUE_WAIT_WORKING_DAYS,
                              _lead_tz(lead) if lead else ZoneInfo("Europe/Copenhagen"), _lead_country(lead)) <= t:
             due.append({"lead_id": q["lead_id"], "kind": "queue_waiting", "since": q["since"],
-                        "next": "@handoff: post in #sales-desk that a positive reply has waited over a working day for a rep"})
+                        "next": "@handoff: post in #all-salesteam that a positive reply has waited over a working day for a rep"})
     return due
 
 

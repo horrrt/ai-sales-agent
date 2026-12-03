@@ -7,6 +7,8 @@ description: Use when a salesperson asks for a batch or the morning schedule run
 
 # Run an outreach batch
 
+You, the manager, run these steps. Give each step to the subagent it names and wait for it; never hand the whole skill to one subagent, because none of them has the tools for every step.
+
 ## Inputs
 - Customer ID
 - Batch size (default 5)
@@ -19,4 +21,4 @@ description: Use when a salesperson asks for a batch or the morning schedule run
 5. @outreach: due_follow_ups, and send each one through the same approval.
 
 ## Output
-One message in #sales-desk with prompt_version: researched, on hold, positioned, drafted, approved, edited, rejected, sent, follow-ups sent, and anything waiting for a person.
+One message in #all-salesteam with prompt_version: researched, on hold, positioned, drafted, approved, edited, rejected, sent, follow-ups sent, and anything waiting for a person.

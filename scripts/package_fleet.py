@@ -113,7 +113,7 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
                                                     if (root / "skills" / s / "SKILL.md").is_file()]
     for t in texts:
         for ref in set(re.findall(r"@([a-z][a-z-]+)", t)):
-            if ref not in subagents and ref not in ("sales-desk", "sales-assistant"):  # Slack names, not subagents
+            if ref not in subagents and ref not in ("all-salesteam", "sales-assistant"):  # Slack names, not subagents
                 errors.append(f"@{ref} is routed to but there is no subagents/{ref}")
     ours = server_tools()
     tool_files = [root / "tools.json"] + [root / "subagents" / s / "tools.json" for s in subagents]
@@ -159,17 +159,26 @@ def validate(root: Path) -> tuple[list[str], list[str]]:
 
 
 def set_server(root: Path, url: str, name: str) -> int:
-    """Point every tools.json in the copy at the deployed tool server."""
+    """Point every tools.json in the copy at the deployed tool server.
+
+    Our tools are the ones on the placeholder URL or already named `name` (fleet/ may hold a real URL by now);
+    Fleet's own tools (Slack, ...) keep theirs."""
     changed = 0
     for tf in root.rglob("tools.json"):
         cfg = json.loads(tf.read_text())
+        old = {PLACEHOLDER}
         for t in cfg.get("tools", []):
-            if t.get("mcp_server_url") == PLACEHOLDER:
+            if t.get("mcp_server_url") == PLACEHOLDER or t.get("mcp_server_name") == name:
+                old.add(t["mcp_server_url"])
                 t["mcp_server_url"], t["mcp_server_name"] = url, name
                 changed += 1
-        cfg["interrupt_config"] = {
-            (k.replace(PLACEHOLDER, url, 1).rsplit("::", 1)[0] + "::" + name if k.startswith(PLACEHOLDER + "::") else k): v
-            for k, v in cfg.get("interrupt_config", {}).items()}
+
+        def rekey(k: str) -> str:
+            for o in old:
+                if k.startswith(o + "::"):
+                    return url + k[len(o):].rsplit("::", 1)[0] + "::" + name
+            return k
+        cfg["interrupt_config"] = {rekey(k): v for k, v in cfg.get("interrupt_config", {}).items()}
         tf.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n")
     return changed
 
@@ -183,10 +192,10 @@ def build(out: Path, url: str | None, name: str) -> dict:
         if errors:
             return {"ok": False, "errors": errors, "warnings": warnings}
         out.parent.mkdir(parents=True, exist_ok=True)
-        files = sorted(p for p in copy.rglob("*") if p.is_file() and belongs(str(p.relative_to(copy))))
+        files = sorted(p for p in copy.rglob("*") if p.is_file() and belongs(p.relative_to(copy).as_posix()))
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for p in files:
-                info = zipfile.ZipInfo(str(p.relative_to(copy)), date_time=(2026, 1, 1, 0, 0, 0))  # reproducible zips
+                info = zipfile.ZipInfo(p.relative_to(copy).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))  # reproducible zips
                 info.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(info, p.read_bytes())
         root = json.loads((copy / "tools.json").read_text())

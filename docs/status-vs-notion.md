@@ -28,7 +28,7 @@ The whole pipeline from the Notion page runs end to end in the sandbox: setup, f
 | Custom positioning per person | Done | Positioner on Sonnet, evidence must come from research facts, positioning eval and LLM judge in `evals/` |
 | Automates the first outreach, a few back-and-forths | Done, sandbox | Approve-before-send, threads, cc, business hours and public holidays per country, follow-ups in working days, a daily cap, handovers and assistants, replies read next to the email they answer |
 | Takes over from the first call with notes on person, company and positioning | Done | `save_call_brief`, with everyone in the thread |
-| Multiple people use it through Slack | **Not connected** | Fleet's Slack tools are in the tool list, but the `#sales-desk` channel ID and the reps' Slack user IDs are still TODO |
+| Multiple people use it through Slack | **Not connected** | Fleet's Slack tools are in the tool list, but the `#all-salesteam` channel ID and the reps' Slack user IDs are still TODO |
 | Traffic light per rep, routing by workload | Done | Green, yellow, red and away. Country before load. Teams of 1 to 10 tested. A wait queue when everyone is full |
 | Calendar slot from availability | Done, in the store | Rep calendars with working hours and time zones. Booking, rescheduling, cancelling, no double-booking. **Not Google Calendar**: invites aren't sent |
 | Stretch: closes deals under EUR 2k alone, books meetings for bigger ones | Done, sandbox | Auto-close on a self-serve plan under the cap. Offers in the thread, reminders, expiry to a rep, failed and partial payments, refunds. The checkout is a sandbox link and payments are recorded by a person, with no payment provider in test mode |
@@ -93,7 +93,7 @@ The whole pipeline from the Notion page runs end to end in the sandbox: setup, f
 ## Still missing, in order of what blocks the week 3 demo
 
 1. **Deploy the tool server.** The `Dockerfile` is ready (Cloud Run). The deployed server keeps state in a JSON file, which a Cloud Run restart wipes, so a demo that runs for several days needs a database. Then register it in Fleet (Integrations > + Custom MCP, named `sales_tools`, no auth), build with `python3 scripts/package_fleet.py --mcp-url https://<server>/mcp` and import the zip. Without the registered custom MCP the imported agent sees none of our tools. Tested on 22 November through a cloudflared tunnel: "Sales Assistant v2" in Fleet ran `get_setup_status` and added two leads through @lead-search. The server needs `ANTHROPIC_API_KEY` (or the d1 key) in its environment, or every ICP check comes back as needs a person.
-2. **Connect Slack:** the `#sales-desk` channel ID, the reps' Slack user IDs, and the agent name in `config.json` (the TODO list at the end of `fleet/AGENTS.md`).
+2. **Connect Slack:** the `#all-salesteam` channel ID, the reps' Slack user IDs, and the agent name in `config.json` (the TODO list at the end of `fleet/AGENTS.md`).
 3. **Clay import and the 50-lead test set** from the beachhead (Danish B2B SaaS).
 4. **Real research:** the website and blog, and LinkedIn data through Clay.
 5. **Link the event log to LangSmith traces**, and a funnel dashboard on top of `get_funnel_metrics`.

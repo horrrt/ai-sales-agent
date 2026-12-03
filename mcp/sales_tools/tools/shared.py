@@ -220,7 +220,7 @@ def save_proposal(stage: str, change: str, evidence: str, metric: str) -> dict:
     proposal = {"id": f"P-{len(PROPOSALS) + 1:03d}", "created_at": now(), "stage": stage, "change": change,
                 "evidence": evidence, "metric": metric, "status": "proposed", "decided_by": None, "decided_at": None}
     PROPOSALS.append(proposal)
-    return {"ok": True, "proposal": proposal, "next": "post it in #sales-desk and wait for a person to approve or reject it"}
+    return {"ok": True, "proposal": proposal, "next": "post it in #all-salesteam and wait for a person to approve or reject it"}
 
 
 @mcp.tool()

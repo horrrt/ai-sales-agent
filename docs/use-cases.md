@@ -338,6 +338,7 @@ With LangSmith on (`LANGSMITH_TRACING=true` and a key), every tool call is a run
 | L7 | Outcomes judge the positioning: losses it could have prevented and bad replies are bad; meetings and positive replies are good; the latest feedback wins | `test_verdict_for_the_positioning_stage`, `test_the_latest_feedback_per_key_wins`, `test_trace_case_files_keep_the_latest_case_per_lead` | unit only |
 | L8 | Hill-climbing learns from production: trace-only leads train, the holdout stays the same personas, and the proposer sees production failures but never holdout outcomes or trace IDs | `test_the_holdout_stays_personas_only_and_matches_the_old_split`, `test_the_proposer_sees_production_failures_even_when_the_reviewer_liked_the_angle` | unit only |
 | L9 | The weekly review's proposal is measured offline with the same accept rule before an admin approves it | `test_a_coach_proposal_is_given_as_text_or_a_file_and_must_match_the_prompt_once` | unit only |
+| L10 | The deployed server's record survives a restart: the SALES_STATE snapshot (on a Cloud Storage mount) brings back the leads, keeps the team as the tools left it, and still adds people new to the team file | `test_a_restart_brings_back_leads_and_the_team`, `test_without_sales_state_nothing_is_written` | unit only |
 
 ## Homepage screenshots (the VLM step)
 

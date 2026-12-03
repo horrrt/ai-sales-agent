@@ -7,8 +7,12 @@ COPY mcp/pyproject.toml mcp/uv.lock mcp/
 RUN cd mcp && uv sync --frozen --no-dev --no-install-project
 COPY mcp/ mcp/
 COPY data/ data/
+# The tools read loss reasons and the interaction schema from schemas/ at import time.
+COPY schemas/ schemas/
 # The deployed sandbox runs on the fictional demo customer (Kvitto), so no TODO brief blocks outreach.
 RUN cp data/customer_brief.demo.json data/customer_brief.json
+# The deployed team is the demo team plus our real Slack salesperson (rep-4). Tests and evals keep reps.demo.json.
+RUN cp data/reps.deploy.json data/reps.json
 ENV HOST=0.0.0.0 PORT=8080
 EXPOSE 8080
 WORKDIR /app/mcp

@@ -12,7 +12,7 @@ Customer brief (offer, ICP, product info)     Lead source (Salesforce in the bui
  (Kyriakos)      (Gyula)          (JD)                              (Gyula)
                                     │  reply label
                                     ▼
-                               @handoff ──► Slack #sales-desk + booked slot + call brief
+                               @handoff ──► Slack #all-salesteam + booked slot + call brief
                                 (Slava)
         every stage ──► log_interaction / tag_loss_reason ──► @coach ──► weekly proposals
                                                                (Ayaan)

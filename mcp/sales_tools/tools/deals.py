@@ -322,7 +322,7 @@ def record_deal_outcome(lead_id: str, outcome: str, by: str, amount_eur: float |
         lead.update(status="won", loss_reason=None)
         set_stage(lead, "closed")
         log_event(lead_id, "deal", "success", f"won: EUR {amount:,.2f}. {note}".strip(), by=by)
-        return {"ok": True, "deal": "closed_won", "amount_eur": amount, "next": "post a short summary in #sales-desk"}
+        return {"ok": True, "deal": "closed_won", "amount_eur": amount, "next": "post a short summary in #all-salesteam"}
     if outcome == "lost":
         if loss_reason not in REASONS:
             return {"ok": False, "error": f"loss_reason must be one of {sorted(REASONS)}"}
@@ -560,7 +560,7 @@ def check_deal_done(lead_id: str) -> dict:
         lead.update(status="won", loss_reason=None)
         set_stage(lead, "closed")
         log_event(lead_id, "deal", "success", f"paid: closed automatically, EUR {deal.get('amount_eur') or 0:,.2f}")
-        return {"ok": True, "done": True, "next": "post a short summary for the rep in #sales-desk"}
+        return {"ok": True, "done": True, "next": "post a short summary for the rep in #all-salesteam"}
     from .handoff import _add_working_days, _lead_country, _lead_tz, _parse
     from .outreach import _release_held
     _release_held()

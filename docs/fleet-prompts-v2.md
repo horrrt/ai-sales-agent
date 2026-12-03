@@ -48,7 +48,7 @@ Contents
 | What the agent did (prompts, tool calls, tokens, latency) | **LangSmith** project `sales-agent` | Fleet, automatically | Joined to the DB by `lead_id` + `prompt_version` (§3) |
 | Human labels, outcome feedback, eval results | **LangSmith** (feedback on runs, datasets, experiments) | Owners, sync script | Datasets seeded from `evals/datasets/*.csv` |
 | Agent instructions and tools | **Git** `fleet/`, each release tagged `prompt-vN` | PR only | Fleet is a deployment of git, never edited in place |
-| Slack `#sales-desk` | **Interface, not a record** | | Anything decided in Slack (approval, rep's slot choice) is written back through a tool |
+| Slack `#all-salesteam` | **Interface, not a record** | | Anything decided in Slack (approval, rep's slot choice) is written back through a tool |
 
 **Field ownership in `leads`** (enforced by replacing the generic `update_lead` with one save tool per stage):
 

@@ -88,10 +88,15 @@ def load() -> None:
     if not STATE_FILE or not Path(STATE_FILE).exists():
         return
     saved = json.loads(Path(STATE_FILE).read_text())
+    roster = dict(REPS)  # the team file (data/reps.json): people added to it after the snapshot still join below
     for key, obj in _STATE.items():
         if key in saved and key != "brief":  # the brief is merged below, so a fixture can change part of it
             obj.clear()
             (obj.update if isinstance(obj, dict) else obj.extend)(saved[key])
+    # The saved team is the record (traffic lights, lead counts, changes made through the tools); someone new in
+    # the team file is added, so adding a salesperson is: add them to the file and redeploy.
+    for rid, rep in roster.items():
+        REPS.setdefault(rid, rep)
     _upgrade_old_outbox()
     # Test fixtures (evals/fleet) can also set the lead source and change the brief. Neither is saved back.
     if "source" in saved:

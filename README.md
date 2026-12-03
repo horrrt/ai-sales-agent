@@ -51,12 +51,13 @@ uv run python -m sales_tools.server
 
 It serves MCP over streamable HTTP at `http://localhost:8000/mcp`. Fleet needs a public URL: use a tunnel (e.g. `cloudflared tunnel --url http://localhost:8000`) while testing, then deploy once and keep the URL fixed.
 
-Deploy once to Cloud Run, then point every `tools.json` at it (one PR):
+The deployed server is on Cloud Run at `https://sales-tools-250515337499.europe-north1.run.app/mcp`, and `fleet/` already points at it. Never point `fleet/` at a tunnel: Fleet ties every tool to the URL, so a new URL means a new agent. Redeploy after a server change (the URL stays the same, no Fleet change):
 
 ```bash
-scripts/deploy_mcp.sh            # prints https://sales-tools-....run.app/mcp
-scripts/set_mcp_url.sh <that url>
+bash scripts/deploy_mcp.sh       # Git Bash on Windows works; needs gcloud logged in to the project
 ```
+
+It passes the non-empty variables in `.env` to the service and mounts the bucket `gs://<project>-sales-state` as the record: the server keeps its snapshot (leads, event log, approvals, mail, deals, team) in `/state/state.json` after every tool call, so it survives restarts. The bucket's one-time setup is at the top of the script. To start the sandbox over, delete that file and redeploy. The deployed team is `data/reps.deploy.json` (the demo team plus our Slack salesperson); add people there and redeploy. Only for a brand-new service URL: `scripts/set_mcp_url.sh <url>`.
 
 Real email in the sandbox: put `OPENMAIL_API_KEY`, `OPENMAIL_INBOX_ID` and `OPENMAIL_ADDRESS` in `.env` (see `.env.example`), and list our other test inboxes in `OPENMAIL_TEST_RECIPIENTS`. Then an approved email to a lead whose address is one of those inboxes really goes out from the agent's inbox, and replies come back in through the mailbox tools (`get_replies`, `due_follow_ups`, ...). Leads on `.test` addresses still stay in memory, and nobody else on omail.sh can be emailed. The server doesn't read `.env` itself:
 
@@ -64,7 +65,7 @@ Real email in the sandbox: put `OPENMAIL_API_KEY`, `OPENMAIL_INBOX_ID` and `OPEN
 cd mcp && uv run --env-file ../.env python -m sales_tools.server
 ```
 
-`scripts/deploy_mcp.sh` doesn't pass these variables yet, so the deployed server stays in memory. See `mcp/sales_tools/openmail.py`.
+`scripts/deploy_mcp.sh` passes these variables to Cloud Run too, once they are in `.env`. See `mcp/sales_tools/openmail.py`.
 
 Traces: with `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` (start the server with `--env-file ../.env` as above), every tool call is a run in the LangSmith project `LANGSMITH_PROJECT`, grouped per lead in the Threads view. Every event-log row gets its `trace_id`, and outcomes (email approved, edited or rejected; reply label; meeting booked or held; lost and why; deal won) are posted as feedback on every trace of that lead. Without the variables nothing changes. See `mcp/sales_tools/tracing.py` and `docs/fleet-prompts-v2.md` §3.2.
 

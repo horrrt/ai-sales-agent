@@ -68,7 +68,7 @@ startup on the annual plan pays EUR ..."), run review_pricing, and save with upd
   needs a rep. If auto-close is on, someone with role finance (or an admin) records payments: set
   approvers.payments with update_brief, and approvers.emails to who approves emails.
 - Sender: update_brief sender {name, email} (a sandbox .test address during the course), and the tone.
-- What stays in Fleet: the #sales-desk channel ID and the schedules. Say so, so they set them there.
+- What stays in Fleet: the #all-salesteam channel ID and the schedules. Say so, so they set them there.
 
 ## Done
 Run get_setup_status. When it says ready, summarize in a few lines (product, offer and pricing with any
