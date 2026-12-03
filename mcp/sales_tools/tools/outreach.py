@@ -509,7 +509,8 @@ def send_email(lead_id: str) -> dict:
          "subject": outreach["draft_subject"], "body": outreach["draft_body"],
          "in_reply_to": outreach.get("draft_in_reply_to"), "attachments": [],
          "status": "scheduled" if hold else "sending", "scheduled_for": _iso(hold) if hold else None, "sent_at": None,
-         "transport": via, "send_key": _send_key(lead, "email", approval.get("draft_hash"), outreach.get("sent_count", 0))}
+         "transport": via, "send_key": _send_key(lead, "email", approval.get("draft_hash"), outreach.get("sent_count", 0)),
+         "approved_by": approval.get("by")}  # a rep_id, or "autopilot" (tools/autopilot.py compares the two)
     SANDBOX_OUTBOX.append(m)
     approval = outreach.pop("approval", None)  # an approval covers one send
     if hold:

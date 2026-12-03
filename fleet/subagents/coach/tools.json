@@ -47,6 +47,12 @@
       "mcp_server_url": "https://tools.langchain.com",
       "mcp_server_name": "Fleet",
       "display_name": "slack_send_channel_message"
+    },
+    {
+      "name": "get_autopilot_report",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
+      "mcp_server_name": "sales_tools",
+      "display_name": "Get autopilot report"
     }
   ],
   "interrupt_config": {
@@ -57,6 +63,7 @@
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_event_log::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_changes::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::save_proposal::sales_tools": false,
-    "https://tools.langchain.com::slack_send_channel_message::Fleet": false
+    "https://tools.langchain.com::slack_send_channel_message::Fleet": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_autopilot_report::sales_tools": false
   }
 }

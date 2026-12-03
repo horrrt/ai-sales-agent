@@ -9,6 +9,10 @@ COPY mcp/ mcp/
 COPY data/ data/
 # The tools read loss reasons and the interaction schema from schemas/ at import time.
 COPY schemas/ schemas/
+# The deployed sandbox's leads are the 12 simulated prospects (simulator/personas): real-looking research, a
+# homepage screenshot each, and LLM replies to the emails actually sent. Their addresses are .sandbox.test.
+COPY simulator/ simulator/
+ENV SALES_LEADS=personas
 # The deployed sandbox runs on the fictional demo customer (Kvitto), so no TODO brief blocks outreach.
 RUN cp data/customer_brief.demo.json data/customer_brief.json
 # The deployed team is the demo team plus our real Slack salesperson (rep-4). Tests and evals keep reps.demo.json.

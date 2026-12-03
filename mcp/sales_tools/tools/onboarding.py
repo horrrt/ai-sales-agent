@@ -19,7 +19,7 @@ from ..store import BRIEF, LEADS, WEBSITES, log_event
 
 SECTIONS = {"company_name": str, "website": (str, list), "offer": str, "product_info": str, "tone": str,
             "exclusions": list, "won_deals": list, "icp": dict, "pricing": dict, "auto_close": dict, "sender": dict,
-            "approvers": dict, "question_mode": str}
+            "approvers": dict, "question_mode": str, "autopilot": dict}
 # How the agent puts options to people: recommend = names the best next step first, neutral = options side by side, no pick.
 # The brief's question_mode is the team default; a team member's own question_mode overrides it.
 QUESTION_MODES = ("recommend", "neutral")
@@ -261,7 +261,8 @@ def list_industries() -> dict:
 def update_brief(section: str, value, by: str = "") -> dict:
     """Change one section of the customer brief. This tool always asks a person first, and only an admin
     (by) may change the brief. Sections: company_name, website, offer, product_info, tone, exclusions,
-    won_deals, icp, pricing, auto_close, sender, approvers, question_mode (the team default for how the agent puts
+    won_deals, icp, pricing, auto_close, sender, approvers, autopilot (which steps the agent may take without asking, once
+    the approval record has earned it: see auto_approve_email), question_mode (the team default for how the agent puts
     options to people: "recommend" or "neutral"). A dict (icp, pricing, auto_close, sender,
     approvers) is merged into what's there. Returns check_brief afterwards, so you see what's still missing."""
     if section not in SECTIONS:
@@ -286,6 +287,13 @@ def update_brief(section: str, value, by: str = "") -> dict:
                 return {"ok": False, "error": "unknown_industries", "unknown": problems,
                         "next": "pick names from the suggestions or list_industries; a new industry is added to data/industries.json"}
             value = {**value, "industries": mapped}
+    if section == "autopilot":
+        from .autopilot import check_policy  # late import: autopilot imports the other tool modules
+        problems = check_policy(value)
+        if problems:
+            return {"ok": False, "error": "autopilot_problems", "problems": problems}
+        old_ap = BRIEF.get("autopilot") or {}
+        value = {k: {**(old_ap.get(k) or {}), **v} for k, v in value.items()}  # merge one level down too
     if section == "question_mode" and value not in QUESTION_MODES:
         return {"ok": False, "error": f"question_mode must be one of {list(QUESTION_MODES)}"}
     if section == "sender" and "email" in value and not str(value["email"]).endswith(".test"):

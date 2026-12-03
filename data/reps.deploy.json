@@ -8,8 +8,16 @@
     "active_leads": 2,
     "max_leads": 8,
     "timezone": "Europe/Copenhagen",
-    "countries": ["SE", "NO", "FI"],
-    "languages": ["en", "da", "sv"],
+    "countries": [
+      "SE",
+      "NO",
+      "FI"
+    ],
+    "languages": [
+      "en",
+      "da",
+      "sv"
+    ],
     "calendar_id": "TODO"
   },
   "rep-2": {
@@ -21,8 +29,13 @@
     "active_leads": 6,
     "max_leads": 8,
     "timezone": "Europe/Stockholm",
-    "countries": ["SE"],
-    "languages": ["en", "sv"],
+    "countries": [
+      "SE"
+    ],
+    "languages": [
+      "en",
+      "sv"
+    ],
     "calendar_id": "TODO"
   },
   "rep-3": {
@@ -34,8 +47,13 @@
     "active_leads": 8,
     "max_leads": 8,
     "timezone": "Europe/Helsinki",
-    "countries": ["FI"],
-    "languages": ["en", "fi"],
+    "countries": [
+      "FI"
+    ],
+    "languages": [
+      "en",
+      "fi"
+    ],
     "calendar_id": "TODO"
   },
   "fin-1": {
@@ -49,21 +67,88 @@
     "max_leads": 0,
     "timezone": "Europe/Copenhagen",
     "countries": [],
-    "languages": ["en", "da"],
+    "languages": [
+      "en",
+      "da"
+    ],
     "calendar_id": "TODO"
   },
   "rep-4": {
     "name": "Sales person 1",
     "role": "rep",
-    "allow": ["approve_discount", "decide_proposal"],
+    "allow": [
+      "approve_discount",
+      "decide_proposal"
+    ],
     "email": "salesperson1@kvitto.sandbox.test",
     "slack_user_id": "U0CK16A2TPD",
     "status": "green",
     "active_leads": 0,
     "max_leads": 8,
     "timezone": "Europe/Copenhagen",
-    "countries": ["DK", "SE", "NO", "FI"],
-    "languages": ["en", "da", "sv"],
+    "countries": [
+      "DK",
+      "SE",
+      "NO",
+      "FI"
+    ],
+    "languages": [
+      "en",
+      "da",
+      "sv"
+    ],
+    "calendar_id": "TODO"
+  },
+  "rep-5": {
+    "name": "Sales person 2",
+    "role": "rep",
+    "allow": [
+      "approve_discount",
+      "decide_proposal"
+    ],
+    "email": "salesperson2@kvitto.sandbox.test",
+    "slack_user_id": "U0CNW5ZHQ8K",
+    "status": "green",
+    "active_leads": 0,
+    "max_leads": 8,
+    "timezone": "Europe/Copenhagen",
+    "countries": [
+      "DK",
+      "SE",
+      "NO",
+      "FI"
+    ],
+    "languages": [
+      "en",
+      "da",
+      "sv"
+    ],
+    "calendar_id": "TODO"
+  },
+  "rep-6": {
+    "name": "Sales person 3",
+    "role": "rep",
+    "allow": [
+      "approve_discount",
+      "decide_proposal"
+    ],
+    "email": "salesperson3@kvitto.sandbox.test",
+    "slack_user_id": "U0CNY254QKF",
+    "status": "green",
+    "active_leads": 0,
+    "max_leads": 8,
+    "timezone": "Europe/Copenhagen",
+    "countries": [
+      "DK",
+      "SE",
+      "NO",
+      "FI"
+    ],
+    "languages": [
+      "en",
+      "da",
+      "sv"
+    ],
     "calendar_id": "TODO"
   }
 }

@@ -89,6 +89,12 @@
       "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "Tag loss reason"
+    },
+    {
+      "name": "auto_approve_email",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
+      "mcp_server_name": "sales_tools",
+      "display_name": "Auto approve email"
     }
   ],
   "interrupt_config": {
@@ -106,6 +112,7 @@
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::update_lead::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_thread::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::find_lead::sales_tools": false,
-    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_person::sales_tools": false
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_person::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::auto_approve_email::sales_tools": false
   }
 }

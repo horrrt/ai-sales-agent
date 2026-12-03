@@ -67,6 +67,7 @@ startup on the annual plan pays EUR ..."), run review_pricing, and save with upd
   finance or viewer, the countries they sell to, max_leads, time zone, working hours). Every ICP country
   needs a rep. If auto-close is on, someone with role finance (or an admin) records payments: set
   approvers.payments with update_brief, and approvers.emails to who approves emails.
+- Autopilot (only if they ask): update_brief autopilot {emails: {enabled}, booking: {enabled}}, admin only. Explain that emails are approved automatically only in segments where people already approved at least 30 emails, 90% unedited, and that get_autopilot_report shows how far each segment is.
 - Sender: update_brief sender {name, email} (a sandbox .test address during the course), and the tone.
 - What stays in Fleet: the #all-salesteam channel ID and the schedules. Say so, so they set them there.
 

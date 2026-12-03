@@ -83,6 +83,12 @@
       "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
       "mcp_server_name": "sales_tools",
       "display_name": "List industries"
+    },
+    {
+      "name": "get_autopilot_report",
+      "mcp_server_url": "https://sales-tools-250515337499.europe-north1.run.app/mcp",
+      "mcp_server_name": "sales_tools",
+      "display_name": "Get autopilot report"
     }
   ],
   "interrupt_config": {
@@ -99,6 +105,7 @@
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_setup_status::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::suggest_price::sales_tools": false,
     "https://sales-tools-250515337499.europe-north1.run.app/mcp::list_industries::sales_tools": false,
-    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_person::sales_tools": false
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_person::sales_tools": false,
+    "https://sales-tools-250515337499.europe-north1.run.app/mcp::get_autopilot_report::sales_tools": false
   }
 }
