@@ -35,6 +35,20 @@ running system looks like and the mistakes that cost us time.
   add the static header `Authorization: Bearer <token>` to the `sales_tools` connection in Fleet (edit it; deleting
   the connection may strip the tools from the agent), then redeploy. Header first, token second, or Fleet is locked out.
 
+## Who needs what
+
+| To | You need |
+|---|---|
+| Read the code, ask Claude about it, run the tests | Nothing beyond this repo and your own Claude account |
+| Run the server locally | Python and uv. For traces and the Claude yes/no checks, your own `.env` with `LANGSMITH_API_KEY` and `ANTHROPIC_API_KEY` (without them, those checks have no answer and route to a person) |
+| Use the agent | A seat in the team's LangSmith Fleet workspace, the `#all-salesteam` Slack channel, and your Slack member ID in `data/reps.deploy.json` |
+| Reopen or close the server | A Google account added to the Google Cloud project `ai-sales-agent-dtu-2026` with **Cloud Run Developer** (`roles/run.developer`), and the Google Cloud CLI (`gcloud auth login`) |
+| Redeploy (`scripts/deploy_mcp.sh`) | The same account with **Editor** on the project (simplest; deploying needs Cloud Run, Cloud Build, Artifact Registry and the state bucket), plus the project's `.env` keys from whoever holds them, shared privately |
+| Read the record or the logs | **Storage Object Viewer** on the bucket `ai-sales-agent-dtu-2026-sales-state`, and **Logs Viewer** on the project |
+
+A project owner adds people in the Google Cloud Console under IAM & Admin, then IAM, then Grant access. Any Google
+account works, inside DTU or not. Nobody else needs a billing account; the project's billing covers it.
+
 ## Rules that cost us time to learn
 
 - **Never point `fleet/` at a temporary tunnel.** Fleet ties every tool and approval key to the server URL; a new
